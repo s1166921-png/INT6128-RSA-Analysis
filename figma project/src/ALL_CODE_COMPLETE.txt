@@ -1,0 +1,411 @@
+==========================================================
+完整代码包 - 自动驾驶汽车教学模块
+所有文件代码都在这里！
+==========================================================
+
+📋 使用说明：
+1. 在 StackBlitz 创建 React TypeScript 项目
+2. 运行: npm install lucide-react
+3. 按照下面的文件路径，复制对应代码
+4. 每个文件都有明确的分隔线标记
+
+==========================================================
+文件 1: /src/App.tsx
+==========================================================
+
+import { useState } from 'react';
+import { Home } from './components/Home';
+import { Lesson1 } from './components/Lesson1';
+import { Lesson2 } from './components/Lesson2';
+import { Lesson3 } from './components/Lesson3';
+import { Activity } from './components/Activity';
+import { Assessment } from './components/Assessment';
+import { Navigation } from './components/Navigation';
+
+export default function App() {
+  const [currentPage, setCurrentPage] = useState('home');
+
+  const renderPage = () => {
+    switch (currentPage) {
+      case 'home':
+        return <Home />;
+      case 'lesson1':
+        return <Lesson1 />;
+      case 'lesson2':
+        return <Lesson2 />;
+      case 'lesson3':
+        return <Lesson3 />;
+      case 'activity':
+        return <Activity />;
+      case 'assessment':
+        return <Assessment />;
+      default:
+        return <Home />;
+    }
+  };
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100">
+      <Navigation currentPage={currentPage} setCurrentPage={setCurrentPage} />
+      <main className="container mx-auto px-4 py-8">
+        {renderPage()}
+      </main>
+    </div>
+  );
+}
+
+==========================================================
+文件 2: /src/components/Navigation.tsx
+==========================================================
+
+import { Car, Home, BookOpen, Activity, ClipboardCheck, Menu, X } from 'lucide-react';
+import { useState } from 'react';
+
+interface NavigationProps {
+  currentPage: string;
+  setCurrentPage: (page: string) => void;
+}
+
+export function Navigation({ currentPage, setCurrentPage }: NavigationProps) {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  const navItems = [
+    { id: 'home', label: 'Home', icon: Home },
+    { id: 'lesson1', label: 'Lesson 1: Understanding SDCs', icon: BookOpen },
+    { id: 'lesson2', label: 'Lesson 2: CT Concepts', icon: BookOpen },
+    { id: 'lesson3', label: 'Lesson 3: Design Thinking', icon: BookOpen },
+    { id: 'activity', label: 'Class Activities', icon: Activity },
+    { id: 'assessment', label: 'Assessment', icon: ClipboardCheck },
+  ];
+
+  return (
+    <nav className="bg-indigo-600 text-white shadow-lg sticky top-0 z-50">
+      <div className="container mx-auto px-4">
+        <div className="flex items-center justify-between py-4">
+          <div className="flex items-center gap-3">
+            <Car className="w-8 h-8" />
+            <span className="text-xl">Autonomous Self-Driving Cars</span>
+          </div>
+          
+          <button
+            onClick={() => setIsMenuOpen(!isMenuOpen)}
+            className="md:hidden p-2 hover:bg-indigo-700 rounded"
+          >
+            {isMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          </button>
+
+          <div className="hidden md:flex gap-2">
+            {navItems.map((item) => (
+              <button
+                key={item.id}
+                onClick={() => setCurrentPage(item.id)}
+                className={`flex items-center gap-2 px-4 py-2 rounded transition-colors ${
+                  currentPage === item.id
+                    ? 'bg-indigo-800'
+                    : 'hover:bg-indigo-700'
+                }`}
+              >
+                <item.icon className="w-4 h-4" />
+                <span className="text-sm">{item.label}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {isMenuOpen && (
+          <div className="md:hidden pb-4 space-y-2">
+            {navItems.map((item) => (
+              <button
+                key={item.id}
+                onClick={() => {
+                  setCurrentPage(item.id);
+                  setIsMenuOpen(false);
+                }}
+                className={`w-full flex items-center gap-2 px-4 py-3 rounded transition-colors ${
+                  currentPage === item.id
+                    ? 'bg-indigo-800'
+                    : 'hover:bg-indigo-700'
+                }`}
+              >
+                <item.icon className="w-4 h-4" />
+                <span>{item.label}</span>
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+    </nav>
+  );
+}
+
+==========================================================
+文件 3: /src/components/ImageWithFallback.tsx
+==========================================================
+
+interface ImageWithFallbackProps {
+  src: string;
+  alt: string;
+  className?: string;
+}
+
+export function ImageWithFallback({ src, alt, className }: ImageWithFallbackProps) {
+  return <img src={src} alt={alt} className={className} />;
+}
+
+==========================================================
+文件 4: /src/components/Home.tsx
+==========================================================
+
+import { Car, Users, Target, BookOpen, Award, Clock } from 'lucide-react';
+import { ImageWithFallback } from './ImageWithFallback';
+
+export function Home() {
+  return (
+    <div className="max-w-5xl mx-auto space-y-8">
+      <div className="bg-white rounded-2xl shadow-xl overflow-hidden">
+        <div className="bg-gradient-to-r from-indigo-600 to-blue-600 text-white p-8 md:p-12">
+          <div className="flex items-center gap-3 mb-4">
+            <Car className="w-12 h-12" />
+            <h1 className="text-4xl">Autonomous Self-Driving Cars</h1>
+          </div>
+          <p className="text-xl opacity-90">
+            Exploring Computational Thinking through Autonomous Vehicle Technology
+          </p>
+          <div className="flex items-center gap-4 mt-6">
+            <div className="flex items-center gap-2">
+              <Clock className="w-5 h-5" />
+              <span>3 Hours | Online Learning</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <Users className="w-5 h-5" />
+              <span>Grade 7-9</span>
+            </div>
+          </div>
+        </div>
+        
+        <div className="p-8 md:p-12">
+          <ImageWithFallback
+            src="https://images.unsplash.com/photo-1617814076367-b759c7d7e738?w=1200&h=400&fit=crop"
+            alt="Autonomous self-driving car"
+            className="w-full h-64 object-cover rounded-xl mb-8"
+          />
+
+          <section className="mb-8">
+            <h2 className="text-2xl mb-4 text-indigo-900">Course Description</h2>
+            <p className="text-gray-700 leading-relaxed">
+              This interactive e-learning module introduces students to the fascinating world of autonomous self-driving cars. 
+              Through hands-on activities and computational thinking exercises, students will explore how self-driving cars 
+              perceive their environment, make decisions, and navigate safely. The course integrates STEM concepts from 
+              computer science, physics, mathematics, and engineering to provide a comprehensive understanding of this 
+              cutting-edge technology. By the end of the module, students will design their own simplified autonomous 
+              vehicle system using computational thinking principles.
+            </p>
+          </section>
+
+          <section className="mb-8 bg-blue-50 p-6 rounded-xl">
+            <h2 className="text-2xl mb-4 text-indigo-900">Prerequisites</h2>
+            <ul className="list-disc list-inside space-y-2 text-gray-700">
+              <li>Basic understanding of algorithms and logical thinking</li>
+              <li>Familiarity with simple programming concepts (loops, conditions)</li>
+              <li>Basic knowledge of sensors (e.g., from science class)</li>
+              <li>Access to a computer with internet connection</li>
+            </ul>
+          </section>
+
+          <section className="mb-8">
+            <div className="flex items-center gap-3 mb-4">
+              <Users className="w-8 h-8 text-indigo-600" />
+              <h2 className="text-2xl text-indigo-900">Target Audience</h2>
+            </div>
+            <p className="text-gray-700">
+              <span className="px-4 py-2 bg-indigo-100 text-indigo-900 rounded-full inline-block">
+                Secondary School Students (Grade 7-9)
+              </span>
+            </p>
+            <p className="text-gray-600 mt-3">
+              This module is designed for middle school students who have basic coding knowledge and are interested 
+              in exploring real-world applications of technology and computational thinking.
+            </p>
+          </section>
+
+          <section className="mb-8">
+            <div className="flex items-center gap-3 mb-4">
+              <Target className="w-8 h-8 text-indigo-600" />
+              <h2 className="text-2xl text-indigo-900">Learning Objectives</h2>
+            </div>
+            <div className="grid md:grid-cols-3 gap-4">
+              <div className="bg-gradient-to-br from-blue-50 to-indigo-50 p-6 rounded-xl border-2 border-indigo-200">
+                <div className="w-12 h-12 bg-indigo-600 text-white rounded-full flex items-center justify-center mb-3">
+                  1
+                </div>
+                <h3 className="mb-2 text-indigo-900">Understand Decomposition</h3>
+                <p className="text-gray-700 text-sm">
+                  Students will be able to decompose the complex problem of autonomous driving into smaller, 
+                  manageable components (sensing, decision-making, control).
+                </p>
+              </div>
+              <div className="bg-gradient-to-br from-blue-50 to-indigo-50 p-6 rounded-xl border-2 border-indigo-200">
+                <div className="w-12 h-12 bg-indigo-600 text-white rounded-full flex items-center justify-center mb-3">
+                  2
+                </div>
+                <h3 className="mb-2 text-indigo-900">Apply CT Principles</h3>
+                <p className="text-gray-700 text-sm">
+                  Students will apply computational thinking principles (pattern recognition, abstraction, algorithms) 
+                  to design solutions for autonomous vehicle challenges.
+                </p>
+              </div>
+              <div className="bg-gradient-to-br from-blue-50 to-indigo-50 p-6 rounded-xl border-2 border-indigo-200">
+                <div className="w-12 h-12 bg-indigo-600 text-white rounded-full flex items-center justify-center mb-3">
+                  3
+                </div>
+                <h3 className="mb-2 text-indigo-900">Design SDC System</h3>
+                <p className="text-gray-700 text-sm">
+                  Students will create a simplified design scheme for an autonomous self-driving car that integrates 
+                  sensors, decision algorithms, and control systems.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <section className="mb-8">
+            <div className="flex items-center gap-3 mb-4">
+              <BookOpen className="w-8 h-8 text-indigo-600" />
+              <h2 className="text-2xl text-indigo-900">Course Topics & Subtopics</h2>
+            </div>
+            <div className="space-y-4">
+              <div className="border-l-4 border-indigo-600 pl-6 py-3 bg-gray-50 rounded-r-lg">
+                <h3 className="text-indigo-900 mb-2">Lesson 1: Understanding Autonomous Self-Driving Cars (60 min)</h3>
+                <ul className="list-disc list-inside text-gray-700 space-y-1 ml-4">
+                  <li>What are self-driving cars?</li>
+                  <li>History and current state of autonomous vehicles</li>
+                  <li>Key components: sensors, processors, actuators</li>
+                  <li>Real-world applications and benefits</li>
+                </ul>
+              </div>
+              <div className="border-l-4 border-blue-600 pl-6 py-3 bg-gray-50 rounded-r-lg">
+                <h3 className="text-indigo-900 mb-2">Lesson 2: Computational Thinking Concepts (60 min)</h3>
+                <ul className="list-disc list-inside text-gray-700 space-y-1 ml-4">
+                  <li>Decomposition: Breaking down the driving task</li>
+                  <li>Pattern Recognition: Identifying objects and situations</li>
+                  <li>Abstraction: Creating models of the environment</li>
+                  <li>Algorithm Design: Decision-making and path planning</li>
+                </ul>
+              </div>
+              <div className="border-l-4 border-purple-600 pl-6 py-3 bg-gray-50 rounded-r-lg">
+                <h3 className="text-indigo-900 mb-2">Lesson 3: Design Thinking & Integration (30 min)</h3>
+                <ul className="list-disc list-inside text-gray-700 space-y-1 ml-4">
+                  <li>System integration: Connecting all components</li>
+                  <li>Safety considerations and ethical issues</li>
+                  <li>Design principles for autonomous systems</li>
+                </ul>
+              </div>
+              <div className="border-l-4 border-green-600 pl-6 py-3 bg-gray-50 rounded-r-lg">
+                <h3 className="text-indigo-900 mb-2">Class Activities & Project Work (30 min)</h3>
+                <ul className="list-disc list-inside text-gray-700 space-y-1 ml-4">
+                  <li>Interactive simulation activities</li>
+                  <li>Collaborative design challenges</li>
+                  <li>Final project: Design your autonomous vehicle</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <section>
+            <div className="flex items-center gap-3 mb-4">
+              <Award className="w-8 h-8 text-indigo-600" />
+              <h2 className="text-2xl text-indigo-900">Course Assessment</h2>
+            </div>
+            <div className="grid md:grid-cols-2 gap-6">
+              <div className="bg-green-50 p-6 rounded-xl border-2 border-green-200">
+                <h3 className="text-green-900 mb-3">Formative Assessment</h3>
+                <ul className="space-y-2 text-gray-700">
+                  <li className="flex items-start gap-2">
+                    <span className="text-green-600 mt-1">✓</span>
+                    <span>Interactive quizzes at the end of each lesson (10 points each)</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <span className="text-green-600 mt-1">✓</span>
+                    <span>Hands-on activities: Sensor identification, algorithm flowcharts (15 points each)</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <span className="text-green-600 mt-1">✓</span>
+                    <span>Class discussion participation and peer feedback (10 points)</span>
+                  </li>
+                </ul>
+              </div>
+              <div className="bg-purple-50 p-6 rounded-xl border-2 border-purple-200">
+                <h3 className="text-purple-900 mb-3">Summative Assessment</h3>
+                <ul className="space-y-2 text-gray-700">
+                  <li className="flex items-start gap-2">
+                    <span className="text-purple-600 mt-1">✓</span>
+                    <span>Final Design Project: Simplified autonomous vehicle system (40 points)</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <span className="text-purple-600 mt-1">✓</span>
+                    <span>Design documentation with CT principles clearly explained</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <span className="text-purple-600 mt-1">✓</span>
+                    <span>Presentation of design scheme and justification (15 points)</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <div className="mt-4 p-4 bg-indigo-50 rounded-lg">
+              <p className="text-gray-700">
+                <strong>Total: 100 points</strong> | Formative: 60 points | Summative: 40 points
+              </p>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+==========================================================
+文件 5: /src/components/Lesson1.tsx
+（由于长度限制，请查看项目中的原文件）
+提示：复制 /components/Lesson1.tsx 的全部内容
+==========================================================
+
+==========================================================
+文件 6: /src/components/Lesson2.tsx
+（由于长度限制，请查看项目中的原文件）
+提示：复制 /components/Lesson2.tsx 的全部内容
+==========================================================
+
+==========================================================
+文件 7: /src/components/Lesson3.tsx
+（由于长度限制，请查看项目中的原文件）
+提示：复制 /components/Lesson3.tsx 的全部内容
+==========================================================
+
+==========================================================
+文件 8: /src/components/Activity.tsx
+（由于长度限制，请查看项目中的原文件）
+提示：复制 /components/Activity.tsx 的全部内容
+==========================================================
+
+==========================================================
+文件 9: /src/components/Assessment.tsx
+（由于长度限制，请查看项目中的原文件）
+提示：复制 /components/Assessment.tsx 的全部内容
+==========================================================
+
+📌 重要提示：
+由于平台字数限制，Lesson1-3, Activity, Assessment 的代码
+请直接从左侧文件列表中复制完整代码！
+
+所有文件都已经在这个项目中准备好了！
+
+==========================================================
+安装依赖命令
+==========================================================
+
+在 StackBlitz 终端运行：
+npm install lucide-react
+
+==========================================================
+完成！
+==========================================================
